@@ -1,0 +1,33 @@
+{
+  "id": "release-packer",
+  "name": "Release Packer",
+  "tagline": "Package build folders into signed, hashed zips ready for BRTools Store",
+  "description": "Standardize how your team packages desktop and CLI releases. Release Packer zips target folders reproducibly, computes SHA-256 checksums, verifies excluded temp files, and outputs ready-to-commit BRTools manifest JSON.",
+  "category": "Engineering",
+  "tags": ["packaging", "ci", "sha256", "release"],
+  "owner": {
+    "name": "Build Infrastructure",
+    "team": "Platform Eng",
+    "contact": "build-infra@company.example"
+  },
+  "icon": "icons/release-packer.svg",
+  "accentColor": "#ea580c",
+  "platforms": ["Windows x64", "CLI"],
+  "featured": false,
+  "sample": true,
+  "repoUrl": "https://gitlab.company.example/brtools/release-packer",
+  "issueTrackerUrl": "https://gitlab.company.example/brtools/release-packer/-/issues",
+  "latestVersion": "1.2.1",
+  "versions": [
+    {
+      "version": "1.2.1",
+      "releaseDate": "2026-12-03",
+      "storageType": "gitlab",
+      "downloadUrl": "https://gitlab.company.example/api/v4/projects/112/packages/generic/release-packer/1.2.1/release-packer-1.2.1.zip",
+      "fileName": "release-packer-1.2.1.zip",
+      "sizeBytes": 31820410,
+      "sha256": "f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1e2f306",
+      "releaseNotes": "- Added direct upload helpers for GitLab Generic Packages and SharePoint upload sessions\n- Added dry-run flag for validating manifest changes in CI"
+    }
+  ]
+}

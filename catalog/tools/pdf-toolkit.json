@@ -1,0 +1,32 @@
+{
+  "id": "pdf-toolkit",
+  "name": "PDF Toolkit",
+  "tagline": "Merge, split, compress, and redact PDFs locally without cloud uploads",
+  "description": "Keep confidential company documents off external websites. PDF Toolkit runs 100% offline to merge, split, rotate, watermark, compress, and permanently redact sensitive fields across PDF documents.",
+  "category": "Productivity",
+  "tags": ["pdf", "offline", "redact", "office"],
+  "owner": {
+    "name": "Workplace Productivity",
+    "team": "Internal Apps",
+    "contact": "workplace-apps@company.example"
+  },
+  "icon": "icons/pdf-toolkit.svg",
+  "accentColor": "#0f766e",
+  "platforms": ["Windows x64"],
+  "featured": false,
+  "sample": true,
+  "latestVersion": "4.0.3",
+  "versions": [
+    {
+      "version": "4.0.3",
+      "releaseDate": "2026-11-24",
+      "storageType": "sharepoint",
+      "downloadUrl": "https://company.sharepoint.com/sites/BRTools/Releases/pdf-toolkit/4.0.3/pdf-toolkit-4.0.3.zip?download=1",
+      "fileName": "pdf-toolkit-4.0.3.zip",
+      "sizeBytes": 92481020,
+      "sha256": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcd07",
+      "releaseNotes": "- Improved OCR accuracy on scanned invoices\n- Added keyboard shortcuts for quick page rotation\n- Smaller portable runtime footprint",
+      "installInstructions": "Extract to any writable folder and launch PdfToolkit.exe."
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "id": "sql-runner",
+  "name": "SQL Runner",
+  "tagline": "Lightweight read-only query workbench for internal staging databases",
+  "description": "Run repeatable SQL reports against internal Postgres and SQL Server replicas with parameterized query snippets, CSV/Excel export, query timing insights, and SSO-friendly credential storage.",
+  "category": "Automation",
+  "tags": ["sql", "reports", "postgres", "csv"],
+  "owner": {
+    "name": "Data Platform",
+    "team": "Analytics Eng",
+    "contact": "data-platform@company.example"
+  },
+  "icon": "icons/sql-runner.svg",
+  "accentColor": "#4f46e5",
+  "platforms": ["Windows x64"],
+  "featured": false,
+  "sample": true,
+  "repoUrl": "https://gitlab.company.example/brtools/sql-runner",
+  "issueTrackerUrl": "https://gitlab.company.example/brtools/sql-runner/-/issues",
+  "latestVersion": "2.0.5",
+  "versions": [
+    {
+      "version": "2.0.5",
+      "releaseDate": "2026-12-09",
+      "storageType": "gitlab",
+      "downloadUrl": "https://gitlab.company.example/api/v4/projects/120/packages/generic/sql-runner/2.0.5/sql-runner-2.0.5.zip",
+      "fileName": "sql-runner-2.0.5.zip",
+      "sizeBytes": 67410912,
+      "sha256": "123456789abcdef0123456789abcdef0123456789abcdef0123456789abcde08",
+      "releaseNotes": "- Added Excel (.xlsx) streaming export for 1M+ rows\n- Read-only safety guardrails enabled by default"
+    }
+  ]
+}

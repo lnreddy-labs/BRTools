@@ -1,0 +1,57 @@
+{
+  "id": "log-analyzer",
+  "name": "Log Analyzer",
+  "tagline": "Fast offline viewer for multi-gigabyte crash, server, and app logs",
+  "description": "Log Analyzer opens massive multi-gigabyte log files instantaneously using memory-mapped streaming without freezing your workstation. Filter with saved regex presets, correlate timestamps across multiple files, highlight stack traces, and export trimmed bundles to share in tickets.",
+  "category": "Diagnostics",
+  "tags": ["logs", "debugging", "regex", "offline"],
+  "owner": {
+    "name": "Platform Reliability",
+    "team": "Core Engineering",
+    "contact": "platform-tools@company.example"
+  },
+  "icon": "icons/log-analyzer.svg",
+  "accentColor": "#2563eb",
+  "screenshots": [
+    {
+      "src": "screenshots/log-analyzer-1.svg",
+      "caption": "Regex filtering with live error frequency chart"
+    }
+  ],
+  "platforms": ["Windows x64"],
+  "featured": true,
+  "sample": true,
+  "repoUrl": "https://gitlab.company.example/brtools/log-analyzer",
+  "issueTrackerUrl": "https://gitlab.company.example/brtools/log-analyzer/-/issues",
+  "latestVersion": "2.4.0",
+  "versions": [
+    {
+      "version": "2.4.0",
+      "releaseDate": "2026-12-16",
+      "storageType": "sharepoint",
+      "downloadUrl": "https://company.sharepoint.com/sites/BRTools/Releases/log-analyzer/2.4.0/log-analyzer-2.4.0.zip?download=1",
+      "fileName": "log-analyzer-2.4.0.zip",
+      "sizeBytes": 148291042,
+      "sha256": "a4b8c2d9e1f034567890abcdef1234567890abcdef1234567890abcdef123401",
+      "releaseNotes": "- Added error frequency histogram for the active time window\n- 35% lower memory usage when indexing 2 GB+ files\n- Fixed UTF-16 BOM detection on Windows Event exports",
+      "installInstructions": "Extract the zip to C:\\Tools\\LogAnalyzer and run LogAnalyzer.exe. No administrator rights required.",
+      "mirrors": [
+        {
+          "label": "GitLab Package Registry",
+          "storageType": "gitlab",
+          "downloadUrl": "https://gitlab.company.example/api/v4/projects/101/packages/generic/log-analyzer/2.4.0/log-analyzer-2.4.0.zip"
+        }
+      ]
+    },
+    {
+      "version": "2.3.1",
+      "releaseDate": "2026-10-28",
+      "storageType": "sharepoint",
+      "downloadUrl": "https://company.sharepoint.com/sites/BRTools/Releases/log-analyzer/2.3.1/log-analyzer-2.3.1.zip?download=1",
+      "fileName": "log-analyzer-2.3.1.zip",
+      "sizeBytes": 142104832,
+      "sha256": "b7c1d2e3f4a5061728394a5b6c7d8e9f0123456789abcdef0123456789abcd02",
+      "releaseNotes": "- Fixed crash when opening empty .log files\n- Improved dark mode contrast for stack traces"
+    }
+  ]
+}

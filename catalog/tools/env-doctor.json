@@ -1,0 +1,51 @@
+{
+  "id": "env-doctor",
+  "name": "Env Doctor",
+  "tagline": "One-click diagnostic check for VPN, proxy, certs, and dev toolchains",
+  "description": "Diagnose common corporate workstation issues in under 10 seconds. Env Doctor verifies corporate CA certificates, proxy settings, GitLab connectivity, SharePoint access, SDK versions, and PATH conflicts, producing a clean report you can attach to IT tickets.",
+  "category": "Diagnostics",
+  "tags": ["vpn", "certs", "network", "cli", "onboarding"],
+  "owner": {
+    "name": "Developer Experience",
+    "team": "Platform Eng",
+    "contact": "devex@company.example"
+  },
+  "icon": "icons/env-doctor.svg",
+  "accentColor": "#059669",
+  "platforms": ["Windows x64", "CLI"],
+  "featured": false,
+  "sample": true,
+  "repoUrl": "https://gitlab.company.example/brtools/env-doctor",
+  "issueTrackerUrl": "https://gitlab.company.example/brtools/env-doctor/-/issues",
+  "latestVersion": "3.1.0",
+  "versions": [
+    {
+      "version": "3.1.0",
+      "releaseDate": "2026-12-18",
+      "storageType": "gitlab",
+      "downloadUrl": "https://gitlab.company.example/api/v4/projects/104/packages/generic/env-doctor/3.1.0/env-doctor-3.1.0.zip",
+      "fileName": "env-doctor-3.1.0.zip",
+      "sizeBytes": 18432910,
+      "sha256": "d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d104",
+      "releaseNotes": "- Added check for GitLab Generic Package Registry reachability\n- Added JSON output flag (--json) for CI runners\n- Detects stale corporate root certificates",
+      "installInstructions": "Extract to C:\\Tools\\EnvDoctor and optionally add to PATH. Run envdoctor.exe check.",
+      "mirrors": [
+        {
+          "label": "SharePoint Backup",
+          "storageType": "sharepoint",
+          "downloadUrl": "https://company.sharepoint.com/sites/BRTools/Releases/env-doctor/3.1.0/env-doctor-3.1.0.zip?download=1"
+        }
+      ]
+    },
+    {
+      "version": "3.0.0",
+      "releaseDate": "2026-09-14",
+      "storageType": "gitlab",
+      "downloadUrl": "https://gitlab.company.example/api/v4/projects/104/packages/generic/env-doctor/3.0.0/env-doctor-3.0.0.zip",
+      "fileName": "env-doctor-3.0.0.zip",
+      "sizeBytes": 16902112,
+      "sha256": "e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1e205",
+      "releaseNotes": "- Full rewrite with zero external runtime dependencies\n- Added colorized summary table"
+    }
+  ]
+}

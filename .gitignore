@@ -1,0 +1,10 @@
+node_modules/
+dist/
+public/catalog.json
+.env
+.env.*
+*.log
+*.zip
+*.tsbuildinfo
+.DS_Store
+Thumbs.db

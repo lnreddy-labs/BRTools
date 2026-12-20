@@ -1,0 +1,40 @@
+{
+  "id": "asset-batch-studio",
+  "name": "Asset Batch Studio",
+  "tagline": "Drag-and-drop image, texture, and PDF batch converter with saved presets",
+  "description": "Convert hundreds of images, marketing assets, or texture packs in one pass using GPU-accelerated presets. Supports WebP, AVIF, PNG optimization, BC7 texture packing, EXIF stripping, and watermark profiles.",
+  "category": "Media",
+  "tags": ["images", "compression", "batch", "textures"],
+  "owner": {
+    "name": "Creative Ops",
+    "team": "Design Systems",
+    "contact": "creative-ops@company.example"
+  },
+  "icon": "icons/asset-batch-studio.svg",
+  "accentColor": "#7c3aed",
+  "screenshots": [
+    {
+      "src": "screenshots/asset-batch-studio-1.svg",
+      "caption": "Batch preset pipeline processing 240 assets"
+    }
+  ],
+  "platforms": ["Windows x64"],
+  "featured": true,
+  "sample": true,
+  "repoUrl": "https://gitlab.company.example/brtools/asset-batch-studio",
+  "issueTrackerUrl": "https://gitlab.company.example/brtools/asset-batch-studio/-/issues",
+  "latestVersion": "1.8.2",
+  "versions": [
+    {
+      "version": "1.8.2",
+      "releaseDate": "2026-12-12",
+      "storageType": "sharepoint",
+      "downloadUrl": "https://company.sharepoint.com/sites/BRTools/Releases/asset-batch-studio/1.8.2/asset-batch-studio-1.8.2.zip?download=1",
+      "fileName": "asset-batch-studio-1.8.2.zip",
+      "sizeBytes": 864201440,
+      "sha256": "c9d0e1f2a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d03",
+      "releaseNotes": "- Added AVIF multi-threaded encoder (2.1x faster on 8+ cores)\n- New preset export/import JSON for sharing across teams\n- Updated bundled runtime libraries (~824 MB total package)",
+      "installInstructions": "Extract to a local SSD folder (avoid OneDrive synced folders). Run AssetBatchStudio.exe."
+    }
+  ]
+}
