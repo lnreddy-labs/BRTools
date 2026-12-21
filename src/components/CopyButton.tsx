@@ -37,16 +37,16 @@ export function CopyButton({
     <button
       type="button"
       onClick={handleCopy}
-      className={`inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 transition hover:bg-slate-50 active:scale-[0.98] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 ${className}`}
+      className={`inline-flex items-center gap-1.5 rounded-full bg-neutral-100 px-3 py-1 text-xs font-medium text-neutral-700 transition hover:bg-neutral-200/80 active:scale-[0.97] dark:bg-white/[0.08] dark:text-neutral-200 dark:hover:bg-white/[0.14] ${className}`}
     >
       {copied ? (
         <>
-          <Check className="h-3.5 w-3.5 text-emerald-500" />
-          <span className="text-emerald-600 dark:text-emerald-400">{copiedLabel}</span>
+          <Check className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+          <span className="text-emerald-700 dark:text-emerald-400">{copiedLabel}</span>
         </>
       ) : (
         <>
-          <Copy className="h-3.5 w-3.5" />
+          <Copy className="h-3.5 w-3.5 opacity-75" />
           <span>{label}</span>
         </>
       )}

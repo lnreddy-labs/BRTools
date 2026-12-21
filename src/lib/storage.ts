@@ -5,8 +5,9 @@ export interface StorageMeta {
   label: string;
   shortLabel: string;
   authHint: string;
-  badgeClass: string;
   dotClass: string;
+  textClass: string;
+  badgeClass: string;
 }
 
 export const STORAGE_META: Record<StorageType, StorageMeta> = {
@@ -15,26 +16,29 @@ export const STORAGE_META: Record<StorageType, StorageMeta> = {
     label: 'SharePoint',
     shortLabel: 'SharePoint',
     authHint: 'Hosted externally on SharePoint — uses your Microsoft 365 login.',
-    badgeClass:
-      'bg-teal-50 text-teal-700 border-teal-200 dark:bg-teal-950/60 dark:text-teal-300 dark:border-teal-800/70',
     dotClass: 'bg-teal-500',
+    textClass: 'text-teal-700 dark:text-teal-400',
+    badgeClass:
+      'bg-teal-500/[0.08] text-teal-700 dark:bg-teal-400/[0.12] dark:text-teal-300',
   },
   gitlab: {
     id: 'gitlab',
     label: 'GitLab Registry',
     shortLabel: 'GitLab',
     authHint: 'Hosted externally in GitLab Generic Package Registry — uses your GitLab login.',
-    badgeClass:
-      'bg-orange-50 text-orange-700 border-orange-200 dark:bg-orange-950/60 dark:text-orange-300 dark:border-orange-800/70',
     dotClass: 'bg-orange-500',
+    textClass: 'text-orange-700 dark:text-orange-400',
+    badgeClass:
+      'bg-orange-500/[0.08] text-orange-700 dark:bg-orange-400/[0.12] dark:text-orange-300',
   },
   direct: {
     id: 'direct',
     label: 'Direct URL',
     shortLabel: 'Direct',
     authHint: 'Hosted on an external corporate binary host separate from this portal.',
+    dotClass: 'bg-neutral-400',
+    textClass: 'text-neutral-600 dark:text-neutral-400',
     badgeClass:
-      'bg-slate-100 text-slate-700 border-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700',
-    dotClass: 'bg-slate-500',
+      'bg-neutral-500/[0.08] text-neutral-700 dark:bg-white/[0.08] dark:text-neutral-300',
   },
 };

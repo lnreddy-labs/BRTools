@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { AlertTriangle, Clock, Filter, PackageSearch, RefreshCw, Sparkles } from 'lucide-react';
+import { AlertTriangle, ChevronDown, PackageSearch, RefreshCw } from 'lucide-react';
 import {
   TOOL_CATEGORIES,
   type CatalogData,
@@ -96,6 +96,7 @@ export function App() {
   };
 
   const tools = catalog?.tools ?? [];
+  const hasSampleData = tools.some((t) => t.sample);
 
   const featuredTools = useMemo(() => tools.filter((t) => t.featured), [tools]);
 
@@ -108,17 +109,6 @@ export function App() {
         .slice(0, 3),
     [tools],
   );
-
-  const storageCounts = useMemo(() => {
-    let sharepoint = 0;
-    let gitlab = 0;
-    for (const t of tools) {
-      const types = getAvailableStorageTypes(getLatestVersion(t));
-      if (types.has('sharepoint')) sharepoint++;
-      if (types.has('gitlab')) gitlab++;
-    }
-    return { sharepoint, gitlab };
-  }, [tools]);
 
   const filteredTools = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -183,29 +173,29 @@ export function App() {
         toolCount={tools.length}
       />
 
-      <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-8 sm:px-6 lg:px-8">
+      <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6 sm:py-10">
         {loading && (
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {[1, 2, 3, 4, 5, 6].map((n) => (
               <div
                 key={n}
-                className="h-52 animate-pulse rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900"
+                className="h-44 animate-pulse rounded-3xl bg-white/80 dark:bg-[#141416]"
               />
             ))}
           </div>
         )}
 
         {!loading && error && (
-          <div className="rounded-3xl border border-red-200 bg-red-50 p-6 text-red-800 dark:border-red-900/60 dark:bg-red-950/40 dark:text-red-200">
-            <div className="flex items-center gap-2 font-semibold">
-              <AlertTriangle className="h-5 w-5" />
-              <span>Could not load store catalog</span>
-            </div>
-            <p className="mt-2 text-sm opacity-90">{error}</p>
+          <div className="rounded-3xl border border-red-200/80 bg-white p-8 text-center dark:border-red-900/50 dark:bg-[#141416]">
+            <AlertTriangle className="mx-auto h-7 w-7 text-red-500" />
+            <h2 className="mt-3 text-base font-semibold text-neutral-900 dark:text-white">
+              Could not load catalog
+            </h2>
+            <p className="mt-1 text-sm text-neutral-500 dark:text-neutral-400">{error}</p>
             <button
               type="button"
               onClick={() => void loadCatalog()}
-              className="mt-4 inline-flex items-center gap-1.5 rounded-xl bg-red-600 px-4 py-2 text-xs font-semibold text-white hover:bg-red-700"
+              className="mt-5 inline-flex items-center gap-1.5 rounded-full bg-neutral-900 px-5 py-2 text-xs font-medium text-white hover:bg-neutral-800 dark:bg-white dark:text-neutral-900"
             >
               <RefreshCw className="h-3.5 w-3.5" />
               Retry
@@ -219,59 +209,48 @@ export function App() {
           selectedTool ? (
             <ToolDetailPage tool={selectedTool} onBack={() => navigate('#/')} />
           ) : (
-            <div className="rounded-3xl border border-slate-200 bg-white p-12 text-center dark:border-slate-800 dark:bg-slate-900">
-              <PackageSearch className="mx-auto h-10 w-10 text-slate-400" />
-              <h2 className="mt-4 text-lg font-semibold text-slate-900 dark:text-white">
+            <div className="rounded-3xl border border-black/[0.06] bg-white p-14 text-center dark:border-white/[0.08] dark:bg-[#141416]">
+              <PackageSearch className="mx-auto h-9 w-9 text-neutral-300 dark:text-neutral-600" />
+              <h2 className="mt-4 text-lg font-semibold text-neutral-900 dark:text-white">
                 Tool not found
               </h2>
-              <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+              <p className="mt-1 text-sm text-neutral-500 dark:text-neutral-400">
                 No tool with id <code className="font-mono">{route.id}</code> exists in the
                 catalog.
               </p>
               <button
                 type="button"
                 onClick={() => navigate('#/')}
-                className="mt-5 rounded-xl bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700"
+                className="mt-6 rounded-full bg-blue-600 px-5 py-2 text-sm font-medium text-white hover:bg-blue-700"
               >
-                Back to Store
+                Back to Discover
               </button>
             </div>
           )
         )}
 
         {!loading && !error && (route.view === 'discover' || route.view === 'catalog') && (
-          <div className="space-y-8">
+          <div className="space-y-12">
             {route.view === 'discover' && !hasActiveFilters && featuredTools.length > 0 && (
               <FeaturedSpotlight tools={featuredTools} onOpen={openTool} />
             )}
 
-            {/* Quick Stats / Recently Updated on Discover */}
+            {/* Recently Updated */}
             {route.view === 'discover' && !hasActiveFilters && (
               <section className="space-y-4">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="flex items-center gap-2">
-                    <Clock className="h-4 w-4 text-blue-600 dark:text-blue-400" />
-                    <h2 className="text-lg font-bold tracking-tight text-slate-900 dark:text-white">
-                      Recently Updated
-                    </h2>
-                  </div>
-                  <div className="flex items-center gap-3 text-xs text-slate-500 dark:text-slate-400">
-                    <span>
-                      <strong className="text-teal-700 dark:text-teal-400">
-                        {storageCounts.sharepoint}
-                      </strong>{' '}
-                      on SharePoint
-                    </span>
-                    <span>&middot;</span>
-                    <span>
-                      <strong className="text-orange-700 dark:text-orange-400">
-                        {storageCounts.gitlab}
-                      </strong>{' '}
-                      on GitLab
-                    </span>
-                  </div>
+                <div className="flex items-baseline justify-between gap-2 px-1">
+                  <h2 className="text-[22px] font-semibold tracking-[-0.025em] text-neutral-950 dark:text-white">
+                    Recently Updated
+                  </h2>
+                  <button
+                    type="button"
+                    onClick={() => navigate('#/tools')}
+                    className="text-[13px] font-medium text-blue-600 transition hover:opacity-75 dark:text-blue-400"
+                  >
+                    See All
+                  </button>
                 </div>
-                <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                   {recentlyUpdatedTools.map((tool) => (
                     <ToolCard key={`recent-${tool.id}`} tool={tool} onOpen={openTool} />
                   ))}
@@ -279,33 +258,25 @@ export function App() {
               </section>
             )}
 
-            {/* Filter Toolbar + All Tools Grid */}
+            {/* Browse / All Tools */}
             <section className="space-y-5">
-              <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+              <div className="flex flex-col gap-4 px-1 sm:flex-row sm:items-end sm:justify-between">
                 <div>
-                  <h2 className="flex items-center gap-2 text-lg font-bold tracking-tight text-slate-900 dark:text-white">
-                    {route.view === 'catalog' ? (
-                      <>
-                        <Sparkles className="h-4 w-4 text-blue-600 dark:text-blue-400" />
-                        <span>All Tools</span>
-                      </>
-                    ) : (
-                      <span>Browse Store</span>
-                    )}
+                  <h2 className="text-[22px] font-semibold tracking-[-0.025em] text-neutral-950 dark:text-white">
+                    {route.view === 'catalog' ? 'All Tools' : 'Explore'}
                   </h2>
-                  <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
-                    Showing {filteredTools.length} of {tools.length} tool
-                    {tools.length === 1 ? '' : 's'}
-                    {hasActiveFilters ? ' matching current filters' : ''}
+                  <p className="mt-0.5 text-[13px] text-neutral-500 dark:text-neutral-400">
+                    {filteredTools.length} {filteredTools.length === 1 ? 'tool' : 'tools'}
+                    {hasActiveFilters ? ' found' : ' available'}
                   </p>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-2">
-                  {/* Storage host filter */}
-                  <div className="inline-flex items-center rounded-xl border border-slate-200 bg-white p-1 dark:border-slate-700 dark:bg-slate-900">
+                <div className="flex flex-wrap items-center gap-2.5">
+                  {/* Apple-style segmented host control */}
+                  <div className="inline-flex items-center rounded-full bg-neutral-200/70 p-0.5 dark:bg-white/[0.08]">
                     {(
                       [
-                        { id: 'All', label: 'All Hosts' },
+                        { id: 'All', label: 'All' },
                         { id: 'sharepoint', label: 'SharePoint' },
                         { id: 'gitlab', label: 'GitLab' },
                       ] as const
@@ -314,10 +285,10 @@ export function App() {
                         key={item.id}
                         type="button"
                         onClick={() => setStorageFilter(item.id)}
-                        className={`rounded-lg px-2.5 py-1 text-xs font-medium transition ${
+                        className={`rounded-full px-3 py-1 text-xs font-medium transition ${
                           storageFilter === item.id
-                            ? 'bg-slate-900 text-white dark:bg-blue-600'
-                            : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
+                            ? 'bg-white text-neutral-950 shadow-xs dark:bg-neutral-800 dark:text-white'
+                            : 'text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white'
                         }`}
                       >
                         {item.label}
@@ -325,34 +296,34 @@ export function App() {
                     ))}
                   </div>
 
-                  {/* Sort */}
-                  <label className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-2.5 py-1.5 text-xs text-slate-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-400">
-                    <Filter className="h-3.5 w-3.5" />
+                  {/* Minimal sort control */}
+                  <div className="relative">
                     <select
                       aria-label="Sort tools"
                       value={sortMode}
                       onChange={(e) => setSortMode(e.target.value as SortMode)}
-                      className="bg-transparent font-medium text-slate-800 focus:outline-none dark:text-slate-100"
+                      className="appearance-none rounded-full bg-neutral-200/70 py-1.5 pl-3.5 pr-8 text-xs font-medium text-neutral-800 transition hover:bg-neutral-200 focus:outline-none dark:bg-white/[0.08] dark:text-neutral-200 dark:hover:bg-white/[0.12]"
                     >
-                      <option value="featured" className="dark:bg-slate-900">
+                      <option value="featured" className="dark:bg-neutral-900">
                         Featured
                       </option>
-                      <option value="recent" className="dark:bg-slate-900">
+                      <option value="recent" className="dark:bg-neutral-900">
                         Newest
                       </option>
-                      <option value="name" className="dark:bg-slate-900">
+                      <option value="name" className="dark:bg-neutral-900">
                         Name (A–Z)
                       </option>
-                      <option value="size" className="dark:bg-slate-900">
-                        Size (Largest)
+                      <option value="size" className="dark:bg-neutral-900">
+                        Largest
                       </option>
                     </select>
-                  </label>
+                    <ChevronDown className="pointer-events-none absolute right-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-neutral-500" />
+                  </div>
                 </div>
               </div>
 
-              {/* Category Chips */}
-              <div className="flex flex-wrap items-center gap-2">
+              {/* Clean category bar */}
+              <div className="no-scrollbar flex items-center gap-1.5 overflow-x-auto px-1 pb-1">
                 {(['All', ...TOOL_CATEGORIES] as const).map((cat) => {
                   const active = category === cat;
                   return (
@@ -360,10 +331,10 @@ export function App() {
                       key={cat}
                       type="button"
                       onClick={() => setCategory(cat)}
-                      className={`rounded-full border px-3.5 py-1.5 text-xs font-medium transition ${
+                      className={`shrink-0 rounded-full px-3.5 py-1.5 text-[13px] font-medium transition ${
                         active
-                          ? 'border-blue-600 bg-blue-600 text-white shadow-xs'
-                          : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:text-slate-900 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-slate-600'
+                          ? 'bg-neutral-900 text-white dark:bg-white dark:text-neutral-950'
+                          : 'text-neutral-600 hover:bg-neutral-200/70 hover:text-neutral-950 dark:text-neutral-400 dark:hover:bg-white/[0.08] dark:hover:text-white'
                       }`}
                     >
                       {cat}
@@ -374,33 +345,33 @@ export function App() {
                   <button
                     type="button"
                     onClick={resetFilters}
-                    className="ml-1 text-xs font-medium text-blue-600 hover:underline dark:text-blue-400"
+                    className="ml-2 shrink-0 text-[13px] font-medium text-blue-600 hover:underline dark:text-blue-400"
                   >
-                    Clear filters
+                    Clear
                   </button>
                 )}
               </div>
 
               {/* Cards */}
               {filteredTools.length === 0 ? (
-                <div className="rounded-3xl border border-dashed border-slate-300 bg-white p-12 text-center dark:border-slate-700 dark:bg-slate-900/50">
-                  <PackageSearch className="mx-auto h-10 w-10 text-slate-400" />
-                  <h3 className="mt-3 text-base font-semibold text-slate-900 dark:text-white">
+                <div className="rounded-3xl border border-black/[0.055] bg-white p-14 text-center dark:border-white/[0.07] dark:bg-[#141416]">
+                  <PackageSearch className="mx-auto h-9 w-9 text-neutral-300 dark:text-neutral-600" />
+                  <h3 className="mt-3 text-base font-semibold text-neutral-900 dark:text-white">
                     No matching tools
                   </h3>
-                  <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-                    Try adjusting your search query, category, or binary host filter.
+                  <p className="mt-1 text-sm text-neutral-500 dark:text-neutral-400">
+                    Try adjusting your search or filters.
                   </p>
                   <button
                     type="button"
                     onClick={resetFilters}
-                    className="mt-4 rounded-xl bg-blue-600 px-4 py-2 text-xs font-semibold text-white hover:bg-blue-700"
+                    className="mt-5 rounded-full bg-neutral-900 px-5 py-2 text-xs font-medium text-white hover:bg-neutral-800 dark:bg-white dark:text-neutral-950"
                   >
                     Reset Filters
                   </button>
                 </div>
               ) : (
-                <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                   {filteredTools.map((tool) => (
                     <ToolCard key={tool.id} tool={tool} onOpen={openTool} />
                   ))}
@@ -411,29 +382,20 @@ export function App() {
         )}
       </main>
 
-      <footer className="mt-12 border-t border-slate-200/80 bg-white/70 py-6 dark:border-slate-800/80 dark:bg-slate-950/70">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 text-xs text-slate-500 sm:flex-row sm:px-6 lg:px-8 dark:text-slate-400">
+      <footer className="mt-16 border-t border-black/[0.055] py-7 dark:border-white/[0.07]">
+        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-4 text-[12px] text-neutral-400 sm:flex-row sm:px-6 dark:text-neutral-500">
           <div>
-            <strong>BRTools Internal Store</strong> &middot; Binaries served externally via
-            SharePoint &amp; GitLab Registry
+            BRTools Internal Store
+            {hasSampleData ? ' · Demo catalog with sample entries' : ''}
           </div>
-          <div className="flex items-center gap-3">
-            {catalog?.generatedAt && (
-              <span>
-                Catalog updated{' '}
-                {new Date(catalog.generatedAt).toLocaleDateString(undefined, {
-                  year: 'numeric',
-                  month: 'short',
-                  day: 'numeric',
-                })}
-              </span>
-            )}
+          <div className="flex items-center gap-4">
+            <span>Binaries served externally via SharePoint &amp; GitLab</span>
             <button
               type="button"
               onClick={() => navigate('#/publish')}
-              className="font-medium text-blue-600 hover:underline dark:text-blue-400"
+              className="font-medium text-neutral-600 transition hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-white"
             >
-              Publish a Tool
+              Publish Guide
             </button>
           </div>
         </div>
