@@ -1,5 +1,7 @@
 # BRTools — Internal Tool Store
 
+> **Live Demo (sample data):** [https://lnreddy-labs.github.io/BRTools/](https://lnreddy-labs.github.io/BRTools/) — real company links, credentials, and binaries are hosted internally and never committed to this repo.
+
 A fast, static web storefront (Microsoft Store / Play Store style) for sharing internal company tools. The portal itself is deployed internally, while **zip binaries stay completely separate** in either:
 
 - **SharePoint Document Library** (recommended when non-dev coworkers don't have GitLab accounts — uses Microsoft 365 SSO)
